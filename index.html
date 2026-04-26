@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Байэл & Диля — Үйлөнүү тоюна чакыруу</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #070007;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.94)),
+        url("https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1900&q=90");
+      background-size: cover;
+      background-position: center;
+      z-index: -5;
+      animation: bgZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .gold-light {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: rgba(255, 194, 102, 0.28);
+      filter: blur(110px);
+      top: 10%;
+      left: -120px;
+      z-index: -4;
+    }
+
+    .pink-light {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255, 77, 132, 0.32);
+      filter: blur(130px);
+      right: -150px;
+      bottom: 8%;
+      z-index: -4;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(255,255,255,0.7);
+      text-shadow: 0 0 20px rgba(255, 120, 160, 0.9);
+      animation: heartUp linear infinite;
+    }
+
+    @keyframes heartUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .music-btn,
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      z-index: 99;
+      font-size: 22px;
+      color: #fff;
+      background: linear-gradient(135deg, #d4af37, #ff4d79);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+      transition: 0.3s;
+    }
+
+    .music-btn {
+      top: 18px;
+    }
+
+    .top-btn {
+      bottom: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+    }
+
+    .top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .music-btn:hover,
+    .top-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-note {
+      position: fixed;
+      top: 82px;
+      right: 18px;
+      z-index: 98;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      color: #ffe4b5;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: 0.3s;
+      pointer-events: none;
+    }
+
+    .music-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 90px 18px 60px;
+    }
+
+    .hero-box {
+      width: 100%;
+      max-width: 850px;
+      padding: 58px 30px;
+      border-radius: 46px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(24px);
+      box-shadow:
+        0 40px 120px rgba(0,0,0,0.78),
+        inset 0 0 60px rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+      );
+      transform: translateX(-130%);
+      animation: shine 4.5s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-130%); }
+      45%, 100% { transform: translateX(130%); }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .small-title {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #ffe4b5;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(50px, 10vw, 105px);
+      line-height: 1;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #fff, #ffe4b5, #ff6f91, #fff);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textMove 5s linear infinite;
+      text-shadow: 0 0 45px rgba(255, 120, 160, 0.45);
+    }
+
+    @keyframes textMove {
+      from { background-position: 0%; }
+      to { background-position: 300%; }
+    }
+
+    .hero-text {
+      max-width: 670px;
+      margin: 0 auto 28px;
+      font-size: 19px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #d4af37, #ff4d79);
+      box-shadow: 0 18px 45px rgba(255, 77, 121, 0.4);
+      margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      color: #fff;
+      padding: 14px 25px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, #d4af37, #ff4d79);
+      box-shadow: 0 16px 38px rgba(255,77,121,0.35);
+      transition: 0.3s;
+    }
+
+    .btn.white {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(14px);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 55px rgba(255,77,121,0.5);
+    }
+
+    .section-title {
+      text-align: center;
+      padding: 55px 18px 20px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      color: #ffe4b5;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 6vw, 58px);
+      text-shadow: 0 0 25px rgba(255, 120, 160, 0.5);
+    }
+
+    .invitation-text {
+      width: min(900px, 100%);
+      margin: 20px auto 25px;
+      padding: 0 18px;
+    }
+
+    .invitation-box {
+      padding: 35px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 26px 85px rgba(0,0,0,0.55);
+      text-align: center;
+    }
+
+    .invitation-box p {
+      font-size: 18px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .invitation-box strong {
+      color: #ffe4b5;
+    }
+
+    .countdown {
+      width: min(960px, 100%);
+      margin: 25px auto 40px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .time-box {
+      min-height: 115px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+    }
+
+    .time-box strong {
+      font-size: clamp(30px, 6vw, 50px);
+      color: #fff;
+    }
+
+    .time-box small {
+      margin-top: 6px;
+      color: #ffe4b5;
+      font-weight: 700;
+    }
+
+    .gallery {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 35px 18px 75px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 470px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 28px 85px rgba(0,0,0,0.62);
+      opacity: 0;
+      transform: translateY(70px);
+      transition: 0.9s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.large {
+      grid-column: span 2;
+    }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.72) saturate(1.1);
+      transition: 0.8s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.09);
+      filter: brightness(0.55) saturate(1.25);
+    }
+
+    .card-content {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 30px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.92));
+    }
+
+    .card-content h3 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      line-height: 1.65;
+      color: rgba(255,255,255,0.88);
+      font-size: 16px;
+    }
+
+    .program {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    .program-item {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateX(-45px);
+      transition: 0.8s ease;
+    }
+
+    .program-item.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .program-time {
+      padding: 18px;
+      border-radius: 24px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #ff4d79);
+      box-shadow: 0 18px 40px rgba(255,77,121,0.35);
+    }
+
+    .program-text {
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(20px);
+    }
+
+    .program-text h3 {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .program-text p {
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+    }
+
+    .location {
+      width: min(980px, 100%);
+      margin: 0 auto 80px;
+      padding: 0 18px;
+    }
+
+    .location-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 35px;
+      border-radius: 38px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 28px 90px rgba(0,0,0,0.58);
+    }
+
+    .location-box h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 52px);
+      margin-bottom: 15px;
+    }
+
+    .location-box p {
+      color: rgba(255,255,255,0.86);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .location-photo {
+      min-height: 270px;
+      border-radius: 30px;
+      background:
+        linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=90");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .location-photo span {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 45px 18px 70px;
+      background: rgba(0,0,0,0.35);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.75);
+    }
+
+    .footer strong {
+      display: block;
+      font-family: Georgia, serif;
+      color: #fff;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 950px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card.large {
+        grid-column: span 1;
+      }
+
+      .location-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .hero-box {
+        padding: 40px 18px;
+        border-radius: 34px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 430px;
+      }
+
+      .program-item {
+        grid-template-columns: 1fr;
+      }
+
+      .program-time {
+        width: fit-content;
+      }
+
+      .location-box {
+        padding: 24px;
+        border-radius: 30px;
+      }
+
+      .music-note {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+  <div class="gold-light"></div>
+  <div class="pink-light"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Музыка ушул жерге кошулду -->
+  <audio id="music" loop preload="auto">
+    <source src="music.mp3.mpeg" type="audio/mpeg">
+    Сиздин браузер музыка ойнотууну колдобойт.
+  </audio>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  <div class="music-note" id="musicNote">Музыканы угуу үчүн басыңыз</div>
+
+  <button class="top-btn" id="topBtn" onclick="scrollTopPage()">⬆</button>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div class="small-title">Үйлөнүү тоюна чакыруу</div>
+
+      <h1>Байэл & Диля</h1>
+
+      <p class="hero-text">
+        Эки жүрөк бир тагдырга, эки өмүр бир жолго кошулган ушул өзгөчө күндө
+        сиздерди кубанычыбызга ортоктош болууга чакырабыз.
+      </p>
+
+      <div class="date">
+        <span>💍 22-июнь 2026</span>
+        <span>17:00</span>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#invitation" class="btn">Чакыруу сөзү</a>
+        <a href="#program" class="btn white">Той программасы</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-title" id="invitation">
+    <span>Урматтуу коноктор</span>
+    <h2>Сиздерди майрамыбызга чакырабыз</h2>
+  </section>
+
+  <section class="invitation-text">
+    <div class="invitation-box">
+      <p>
+        Урматтуу туугандар, жакындар жана достор!
+        Биздин жашообуздагы эң маанилүү күндөрдүн бири —
+        <strong>үйлөнүү тоюбуз</strong> жакындап келүүдө.
+        Бул күндү сиздердин ак тилегиңиздер, жылуу сөзүңүздөр жана катышууңуздар
+        менен дагы да унутулгус кылгыбыз келет.
+        Сиздерди 22-июнь күнү саат 17:00дө өтө турган салтанаттуу кечебизге
+        чын жүрөктөн чакырабыз.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-title">
+    <span>Тойго чейин</span>
+    <h2>Калган убакыт</h2>
+  </section>
+
+  <section class="countdown">
+    <div class="time-box">
+      <strong id="days">0</strong>
+      <small>күн</small>
+    </div>
+    <div class="time-box">
+      <strong id="hours">0</strong>
+      <small>саат</small>
+    </div>
+    <div class="time-box">
+      <strong id="minutes">0</strong>
+      <small>мүнөт</small>
+    </div>
+    <div class="time-box">
+      <strong id="seconds">0</strong>
+      <small>секунда</small>
+    </div>
+  </section>
+
+  <section class="section-title">
+    <span>Сүйүү, бакыт жана жаңы башталыш</span>
+    <h2>Биздин күн</h2>
+  </section>
+
+  <main class="gallery">
+
+    <article class="card large">
+      <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de?auto=format&fit=crop&w=1200&q=90" alt="Үйлөнүү той">
+      <div class="card-content">
+        <h3>Бир өмүргө багытталган кадам</h3>
+        <p>
+          Бул күн — эки жүрөктүн бир үй-бүлө болуп, жаңы жашоого кадам таштаган күнү.
+        </p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=90" alt="Колукту жана күйөө">
+      <div class="card-content">
+        <h3>Сүйүүнүн салтанаты</h3>
+        <p>
+          Ар бир жылмаюу, ар бир көз караш жана ар бир тилек бул күндү өзгөчө кылат.
+        </p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=90" alt="Үйлөнүү кечеси">
+      <div class="card-content">
+        <h3>Жакындар менен бирге</h3>
+        <p>
+          Сиздердин катышууңуздар биз үчүн эң кымбат белек болот.
+        </p>
+      </div>
+    </article>
+
+    <article class="card large">
+      <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1200&q=90" alt="Той залы">
+      <div class="card-content">
+        <h3>Жарык жана жылуу кече</h3>
+        <p>
+          Бул кечеде жакшы тилектер, жагымдуу музыка, бий жана унутулгус көз ирмемдер болот.
+        </p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=90" alt="Той жасалгасы">
+      <div class="card-content">
+        <h3>Эстен кеткис майрам</h3>
+        <p>
+          Биз үчүн бул күндүн ар бир мүнөтү жүрөктө сакталуучу эстелик болуп калат.
+        </p>
+      </div>
+    </article>
+
+  </main>
+
+  <section class="section-title" id="program">
+    <span>Күндүн жүрүшү</span>
+    <h2>Той программасы</h2>
+  </section>
+
+  <section class="program">
+
+    <div class="program-item">
+      <div class="program-time">17:00</div>
+      <div class="program-text">
+        <h3>Конокторду тосуу</h3>
+        <p>Конокторду жылуу маанайда тосуп алуу жана майрамдык залга жайгаштыруу.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-time">18:00</div>
+      <div class="program-text">
+        <h3>Салтанаттуу башталыш</h3>
+        <p>Күйөө менен колуктунун кириши, куттуктоолор жана майрамдын ачылышы.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-time">19:00</div>
+      <div class="program-text">
+        <h3>Ак тилектер</h3>
+        <p>Ата-эне, туугандар жана жакын достор тарабынан айтылган куттуктоолор.</p>
+      </div>
+    </div>
+
+    <div class="program-item">
+      <div class="program-time">20:00</div>
+      <div class="program-text">
+        <h3>Майрамдык кече</h3>
+        <p>Музыка, бий, оюн-зоок жана коноктор үчүн жагымдуу атмосфера.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="location">
+    <div class="location-box">
+      <div>
+        <h2>📍 Зухра рестораны</h2>
+        <p>
+          Салтанаттуу кечебиз Ош шаарындагы Зухра ресторанында өтөт.
+          Сиздерди белгиленген убакытта чыдамсыздык менен күтөбүз.
+        </p>
+        <button class="btn" onclick="openMap()">Картадан ачуу</button>
+      </div>
+
+      <div class="location-photo">
+        <span>22.06.2026 · 17:00</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>Байэл & Диля</strong>
+    Сиздердин келишиңиздер — биз үчүн чоң кубаныч ❤️
+  </footer>
+
+  <script>
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicNote = document.getElementById("musicNote");
+    const topBtn = document.getElementById("topBtn");
+
+    const cards = document.querySelectorAll(".card");
+    const programItems = document.querySelectorAll(".program-item");
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        music.volume = 0.65;
+
+        music.play()
+          .then(() => {
+            isPlaying = true;
+            musicBtn.textContent = "⏸";
+            musicNote.textContent = "Музыка ойноодо";
+            musicNote.classList.add("show");
+
+            setTimeout(() => {
+              musicNote.classList.remove("show");
+            }, 1800);
+          })
+          .catch(() => {
+            alert("Музыканы иштетүү үчүн 🎵 кнопкасын басыңыз.");
+          });
+      } else {
+        music.pause();
+        isPlaying = false;
+        musicBtn.textContent = "🎵";
+        musicNote.textContent = "Музыка токтоду";
+        musicNote.classList.add("show");
+
+        setTimeout(() => {
+          musicNote.classList.remove("show");
+        }, 1800);
+      }
+    }
+
+    function scrollTopPage() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function openMap() {
+      window.open("https://www.google.com/maps/search/?api=1&query=Zuhra+restaurant+Osh", "_blank");
+    }
+
+    function revealElements() {
+      cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < window.innerHeight - 90) {
+          card.classList.add("show");
+        }
+      });
+
+      programItems.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+        if (top < window.innerHeight - 90) {
+          item.classList.add("show");
+        }
+      });
+
+      if (window.scrollY > 500) {
+        topBtn.classList.add("show");
+      } else {
+        topBtn.classList.remove("show");
+      }
+    }
+
+    function updateCountdown() {
+      const target = new Date("2026-06-22T17:00:00+06:00").getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = "0";
+        hoursEl.textContent = "0";
+        minutesEl.textContent = "0";
+        secondsEl.textContent = "0";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = days;
+      hoursEl.textContent = hours;
+      minutesEl.textContent = minutes;
+      secondsEl.textContent = seconds;
+    }
+
+    function createHearts() {
+      const container = document.getElementById("hearts");
+      const symbols = ["❤", "♡", "💗", "💖", "💞"];
+
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 13 + "px";
+        heart.style.animationDuration = Math.random() * 8 + 8 + "s";
+        heart.style.animationDelay = Math.random() * 8 + "s";
+
+        container.appendChild(heart);
+      }
+    }
+
+    window.addEventListener("scroll", revealElements);
+
+    window.addEventListener("load", () => {
+      createHearts();
+      revealElements();
+      updateCountdown();
+
+      setTimeout(() => {
+        musicNote.classList.add("show");
+      }, 1200);
+
+      setTimeout(() => {
+        musicNote.classList.remove("show");
+      }, 4500);
+    });
+
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
